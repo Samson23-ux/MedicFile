@@ -3,6 +3,7 @@ import { errorHandler } from "./middleware/error.js";
 import { notFoundHandler } from "./middleware/notFound.js";
 import { usersRouter } from "./routes/user.js";
 import { patientsRouter } from "./routes/patient.js";
+import { sessionsRouter } from "./routes/session.js";
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/v1", usersRouter);
 app.use("/api/v1", patientsRouter);
+app.use("/api/v1", sessionsRouter);
 
 app.use(errorHandler);
 
