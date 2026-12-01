@@ -13,3 +13,8 @@ export const resPayload = (data, msg) => {
     data: data,
   };
 };
+
+export const parseSortField = (field) => {
+  const sort = field.split("-");
+  return sort.length > 1 ? field[sort[1]].desc() : field[sort[0]].asc();
+};

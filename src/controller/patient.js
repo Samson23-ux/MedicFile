@@ -5,7 +5,7 @@ import {
   NotFoundError,
 } from "../core/errors.js";
 import { PatientResponse, PatientQueryParams } from "../schema/patient.js";
-import { resPayload } from "../util.js";
+import { resPayload, parseSortField } from "../util.js";
 
 export const createPatient = async (req, res) => {
   try {
@@ -43,7 +43,7 @@ export const getPatients = async (req, res) => {
     const filters = {};
 
     for ([field, value] in req.query) {
-      if (field !== "limit" && field !== "page") {
+      if (field !== "limit" && field !== "page" && field !== "sort") {
         filters[field] = value;
       }
     }
@@ -51,7 +51,7 @@ export const getPatients = async (req, res) => {
     const offset = req.query.page * req.query.limit - req.query.limit;
 
     const patients = await db.orm.public.Patient.where(filters)
-      .orderBy((p) => p.createdAt.desc())
+      .orderBy((p) => parseSortField(req.query.sort))
       .offset(offset)
       .limit(req.query.limit)
       .all();
@@ -112,7 +112,7 @@ export const updatePatient = async (req, res) => {
   try {
     const updateData = {};
 
-    for ([field, value] in req.body.entries()) {
+    for (const [field, value] in req.body.entries()) {
       if (value) {
         updateData[field] = value;
       }

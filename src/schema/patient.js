@@ -1,4 +1,5 @@
 import * as z from "zod";
+import { QueryParams } from "./pagination.js";
 
 const PatientBase = z.object({
   firstName: z.string(),
@@ -26,8 +27,6 @@ export const PatientResponse = PatientBase.extend({
   createdAt: z.date().transform((d) => d.toISOString()),
 });
 
-export const PatientQueryParams = z.object({
+export const PatientQueryParams = QueryParams.extend({
   nationality: z.string().nullable(),
-  limit: z.coerce.number().gte(1).default(10),
-  page: z.coerce.number().gte(1).default(1),
 });
