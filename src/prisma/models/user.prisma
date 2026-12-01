@@ -1,0 +1,13 @@
+// use prisma-8
+model User {
+  id             Uuid       @id @onCreate(uuid(7))
+  email          String     @unique
+  hashedPassword Text
+  roleId         Uuid
+  role           Role       @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  createdAt      DateTime   @default(sql`NOW()`)
+  patient        Patient?
+  sessions       Session[]?
+
+  @@index([roleId])
+}

@@ -1,0 +1,7 @@
+// use prisma-8
+model Role {
+  id        Uuid     @id @onCreate(uuid(7))
+  name      String   @unique
+  createdAt DateTime @default(sql`NOW()`)
+  users     User[]?
+}
