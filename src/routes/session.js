@@ -26,7 +26,7 @@ const router = express.Router();
 router.get(
   "/sessions",
   authenticateToken,
-  requireRoles(["doctor"]),
+  requireRoles("doctor"),
   currentUser,
   queryParams(SessionQueryParams),
   getSessions,
@@ -43,7 +43,7 @@ router.get(
 router.get(
   "/sessions/:id",
   authenticateToken,
-  requireRoles(["doctor", "user"]),
+  requireRoles("doctor", "user"),
   currentUser,
   getSession,
 );
@@ -51,7 +51,7 @@ router.get(
 router.post(
   "/sessions",
   authenticateToken,
-  requireRoles(["doctor"]),
+  requireRoles("doctor"),
   currentUser,
   validateBody(SessionCreate),
   createSession,
@@ -60,7 +60,7 @@ router.post(
 router.patch(
   "/sessions/:id",
   authenticateToken,
-  requireRoles(["doctor"]),
+  requireRoles("doctor"),
   currentUser,
   validateBody(SessionUpdate),
   updateSession,
@@ -69,7 +69,9 @@ router.patch(
 router.delete(
   "/sessions/:id",
   authenticateToken,
-  requireRoles(["doctor"]),
+  requireRoles("doctor"),
   currentUser,
   deleteSession,
 );
+
+export default router;

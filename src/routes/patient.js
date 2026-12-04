@@ -11,7 +11,11 @@ import {
   updatePatient,
   deletePatient,
 } from "../controller/patient.js";
-import { PatientCreate, PatientQueryParams, PatientUpdate } from "../schema/patient.js";
+import {
+  PatientCreate,
+  PatientQueryParams,
+  PatientUpdate,
+} from "../schema/patient.js";
 import { validateBody } from "../middleware/validation.js";
 import { queryParams } from "../middleware/query.js";
 
@@ -20,7 +24,7 @@ const router = express.Router();
 router.post(
   "/patients",
   authenticateToken,
-  requireRoles(["doctor"]),
+  requireRoles("doctor"),
   currentUser,
   validateBody(PatientCreate),
   createPatient,
@@ -29,33 +33,35 @@ router.post(
 router.get(
   "/patients",
   authenticateToken,
-  requireRoles(["doctor"]),
+  requireRoles("doctor"),
   currentUser,
   queryParams(PatientQueryParams),
-  getPatients
+  getPatients,
 );
 
 router.get(
   "/patients/:id",
   authenticateToken,
-  requireRoles(["doctor"]),
+  requireRoles("doctor"),
   currentUser,
-  getPatient
+  getPatient,
 );
 
 router.patch(
   "/patients/:id",
   authenticateToken,
-  requireRoles(["doctor"]),
+  requireRoles("doctor"),
   currentUser,
   validateBody(PatientUpdate),
-  updatePatient
+  updatePatient,
 );
 
 router.delete(
   "/patients/:id",
   authenticateToken,
-  requireRoles(["doctor"]),
+  requireRoles("doctor"),
   currentUser,
-  deletePatient
+  deletePatient,
 );
+
+export default router;

@@ -30,7 +30,7 @@ export const createPatient = async (req, res) => {
         ),
       );
   } catch (error) {
-    if (typeof error === EntityExistsError) {
+    if (error instanceof EntityExistsError) {
       throw error;
     }
 
@@ -42,27 +42,28 @@ export const getPatients = async (req, res) => {
   try {
     const filters = {};
 
-    for ([field, value] in req.query) {
+    for (const [field, value] of Object.entries(req.q)) {
       if (field !== "limit" && field !== "page" && field !== "sort") {
         filters[field] = value;
       }
     }
 
-    const offset = req.query.page * req.query.limit - req.query.limit;
+    const offset = req.q.page * req.q.limit - req.q.limit;
 
     const patients = await db.orm.public.Patient.where(filters)
-      .orderBy((p) => parseSortField(req.query.sort))
+      .orderBy((p) => parseSortField(p, req.q.sort))
       .offset(offset)
-      .limit(req.query.limit)
+      .limit(req.q.limit)
+      .where(filters)
       .all();
 
-    if (!patients) {
+    if (patients.length < 1) {
       throw new NotFoundError(null, "Patients not found");
     }
 
     const response = [];
 
-    for (p of patients) {
+    for (const p of patients) {
       response.push(PatientResponse.parse(p));
     }
 
@@ -70,7 +71,7 @@ export const getPatients = async (req, res) => {
       .status(200)
       .json(resPayload(response, "Patients retrieved successfully"));
   } catch (error) {
-    if (typeof error === NotFoundError) {
+    if (error instanceof NotFoundError) {
       throw error;
     }
 
@@ -100,7 +101,7 @@ export const getPatient = async (req, res) => {
         ),
       );
   } catch (error) {
-    if (typeof error === NotFoundError) {
+    if (error instanceof NotFoundError) {
       throw error;
     }
 
@@ -112,10 +113,8 @@ export const updatePatient = async (req, res) => {
   try {
     const updateData = {};
 
-    for (const [field, value] in req.body.entries()) {
-      if (value) {
-        updateData[field] = value;
-      }
+    for (const [field, value] of Object.entries(req.body)) {
+      if (value) updateData[field] = value;
     }
 
     const patient = await db.orm.public.Patient.where({
@@ -138,7 +137,7 @@ export const updatePatient = async (req, res) => {
         ),
       );
   } catch (error) {
-    if (typeof error === NotFoundError) {
+    if (error instanceof NotFoundError) {
       throw error;
     }
 
@@ -161,7 +160,7 @@ export const deletePatient = async (req, res) => {
 
     res.status(204).json();
   } catch (error) {
-    if (typeof error === NotFoundError) {
+    if (error instanceof NotFoundError) {
       throw error;
     }
 

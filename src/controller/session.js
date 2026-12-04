@@ -10,7 +10,10 @@ export const getSession = async (req, res) => {
     }).first();
 
     if (!session) {
-      throw new NotFoundError(null, `Session not found with id ${id}`);
+      throw new NotFoundError(
+        null,
+        `Session not found with id ${req.params.id}`,
+      );
     }
 
     res
@@ -22,7 +25,7 @@ export const getSession = async (req, res) => {
         ),
       );
   } catch (error) {
-    if (typeof error === NotFoundError) {
+    if (error instanceof NotFoundError) {
       throw error;
     }
 
@@ -49,7 +52,7 @@ export const getUserSession = async (req, res) => {
         ),
       );
   } catch (error) {
-    if (typeof error === NotFoundError) {
+    if (error instanceof NotFoundError) {
       throw error;
     }
 
@@ -61,28 +64,29 @@ export const getSessions = async (req, res) => {
   try {
     const filters = {};
 
-    for ([field, value] in req.query.entries()) {
+    for (const [field, value] of Object.entries(req.q)) {
       if (field !== "limit" && field !== "page" && field !== "sort") {
         filters[field] = value;
       }
     }
 
-    const offset = req.query.page * req.query.limit - req.query.limit;
+    const offset = req.q.page * req.q.limit - req.q.limit;
 
     const sessions = await db.orm.public.Session.orderBy((s) =>
-      parseSortField(req.query.sort),
+      parseSortField(s, req.q.sort),
     )
       .offset(offset)
-      .limit(req.query.limit)
+      .limit(req.q.limit)
+      .where(filters)
       .all();
 
-    if (!sessions) {
+    if (sessions.length < 1) {
       throw new NotFoundError(null, "Sessions not found");
     }
 
     const response = [];
 
-    for (s of sessions) {
+    for (const s of sessions) {
       response.push(SessionResponse.parse(s));
     }
 
@@ -90,7 +94,7 @@ export const getSessions = async (req, res) => {
       .status(200)
       .json(resPayload(response, "Sessions retrieved successfully"));
   } catch (error) {
-    if (typeof error === NotFoundError) {
+    if (error instanceof NotFoundError) {
       throw error;
     }
 
@@ -100,7 +104,20 @@ export const getSessions = async (req, res) => {
 
 export const createSession = async (req, res) => {
   try {
+    const patient = await db.orm.public.Patient.where({
+      id: req.body.patientId,
+    }).first();
+
+    if (!patient) {
+      throw new NotFoundError(
+        null,
+        `Patient not found with id ${req.body.patientId}`,
+      );
+    }
+
     req.body["doctorId"] = req.user.id;
+    req.body.therapyDate = new Date(req.body.therapyDate);
+
     const session = await db.orm.public.Session.create(req.body);
 
     res
@@ -112,6 +129,10 @@ export const createSession = async (req, res) => {
         ),
       );
   } catch (error) {
+    if (error instanceof NotFoundError) {
+      throw error;
+    }
+
     throw new ServerError(null, "Internal server error");
   }
 };
@@ -119,10 +140,8 @@ export const createSession = async (req, res) => {
 export const updateSession = async (req, res) => {
   try {
     const updateData = {};
-    for (const [field, value] in req.body.entries()) {
-      if (value !== null) {
-        updateData[field] = value;
-      }
+    for (const [field, value] of Object.entries(req.body)) {
+      if (value) updateData[field] = value;
     }
 
     const session = await db.orm.public.Session.where({
@@ -130,7 +149,7 @@ export const updateSession = async (req, res) => {
     }).update(updateData);
 
     if (!session) {
-      throw new NotFoundError(null, `Session not found with id ${id}`);
+      throw new NotFoundError(null, `Session not found with id ${req.params.id}`);
     }
 
     res
@@ -142,7 +161,7 @@ export const updateSession = async (req, res) => {
         ),
       );
   } catch (error) {
-    if (typeof error === NotFoundError) {
+    if (error instanceof NotFoundError) {
       throw error;
     }
 
@@ -165,7 +184,7 @@ export const deleteSession = async (req, res) => {
 
     res.status(204).json();
   } catch (error) {
-    if (typeof error === NotFoundError) {
+    if (error instanceof NotFoundError) {
       throw error;
     }
 

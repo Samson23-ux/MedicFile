@@ -1,6 +1,6 @@
 import express from "express";
 import { signIn, signUp } from "../controller/user.js";
-import { UserCreate } from "../schema/user";
+import { UserCreate } from "../schema/user.js";
 import { validateBody } from "../middleware/validation.js";
 
 const router = express.Router();

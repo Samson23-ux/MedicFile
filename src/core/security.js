@@ -1,8 +1,7 @@
 import "dotenv/config";
+import * as argon2 from "argon2";
 import { jwtVerify, SignJWT, errors as jwtErrors } from "jose";
 import { AuthenticationError } from "./errors.js";
-
-const argon2 = require("argon2");
 
 const secret = new TextEncoder().encode(process.env["TOKEN_SECRET"]);
 
