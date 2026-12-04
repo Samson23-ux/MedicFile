@@ -1,8 +1,9 @@
-export const errPayload = (code, msg) => {
+export const errPayload = (code, msg, details = {}) => {
   return {
     status: "error",
     code: code,
     message: msg,
+    details: details,
   };
 };
 
@@ -14,7 +15,7 @@ export const resPayload = (data, msg) => {
   };
 };
 
-export const parseSortField = (field) => {
+export const parseSortField = (obj, field) => {
   const sort = field.split("-");
-  return sort.length > 1 ? field[sort[1]].desc() : field[sort[0]].asc();
+  return sort.length > 1 ? obj[sort[1]].desc() : obj[sort[0]].asc();
 };

@@ -6,7 +6,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "db-format": "npx prisma contract format"
+    "db-format": "npx prisma contract format",
+    "seed-db": "node ./src/scripts/seedDb.js"
   },
   "keywords": [],
   "author": "",

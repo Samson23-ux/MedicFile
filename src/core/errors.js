@@ -39,7 +39,7 @@ export class NotFoundError extends AppError {
 
 export class RequestValidationError extends AppError {
   constructor(code, message, details) {
-    super(code || "INVALID_ERROR", 400, message);
+    super(code || "INVALID_PAYLOAD_ERROR", 400, message);
     this.details = details;
   }
 }

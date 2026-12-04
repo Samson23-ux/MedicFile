@@ -10,6 +10,8 @@ import { UserResponse, SignInResponse } from "../schema/user.js";
 import { resPayload } from "../util.js";
 
 export const signUp = async (req, res) => {
+  const hashedPassword = await hashPassword(req.body.password);
+
   return await db.transaction(async (tx) => {
     try {
       const roleId = await tx.orm.public.Role.select("id")
@@ -19,9 +21,9 @@ export const signUp = async (req, res) => {
       const insertedUser = await tx.orm.public.User.createAll(
         [
           {
-            roleId: roleId,
+            roleId: roleId.id,
             email: req.body.email,
-            hashedPassword: await hashPassword(req.body.password),
+            hashedPassword: hashedPassword,
           },
         ],
         {
@@ -51,7 +53,7 @@ export const signUp = async (req, res) => {
           ),
         );
     } catch (error) {
-      if (typeof error === EntityExistsError) {
+      if (error instanceof EntityExistsError) {
         throw error;
       }
 
@@ -93,7 +95,7 @@ export const signIn = async (req, res) => {
         ),
       );
   } catch (error) {
-    if (typeof error === CredentialsError) {
+    if (error instanceof CredentialsError) {
       throw error;
     }
 
