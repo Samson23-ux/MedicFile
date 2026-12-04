@@ -9,7 +9,7 @@ model Patient {
   userId      Uuid?      @unique
   updatedAt   DateTime?
   createdAt   DateTime   @default(sql`NOW()`)
-  user        User?      @relation(fields: [userId], references: [id])
+  user        User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
   sessions    Session[]?
 
   @@index([userId])

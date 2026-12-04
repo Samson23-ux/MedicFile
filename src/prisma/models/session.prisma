@@ -1,10 +1,10 @@
 // use prisma-8
 model Session {
   id              Uuid      @id @onCreate(uuid(7))
-  doctorId        Uuid
-  patientId       Uuid
-  patient         Patient   @relation(fields: [patientId], references: [id], onDelete: Cascade)
-  doctor          User      @relation(fields: [doctorId], references: [id], onDelete:: Cascade)
+  doctorId        Uuid?
+  patientId       Uuid?
+  patient         Patient?   @relation(fields: [patientId], references: [id], onDelete: SetNull)
+  doctor          User?      @relation(fields: [doctorId], references: [id], onDelete: SetNull)
   therapyType     String
   therapyDate     DateTime
   durationMinutes Int
