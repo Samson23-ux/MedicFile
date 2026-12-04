@@ -13,9 +13,9 @@ const addRoles = async () => {
       conflictOn: ["name"],
     });
   } catch (error) {
-    await db.close();
-
     console.log(`Error while creating roles ${error}`);
+  } finally {
+    await db.close();
   }
 };
 
@@ -43,9 +43,9 @@ const addDoctor = async () => {
       );
     }
   } catch (error) {
-    await db.close();
-
     console.log(`Error while creating doctor ${error}`);
+  } finally {
+    await db.close();
   }
 };
 
