@@ -12,7 +12,6 @@ const addRoles = async () => {
     });
   } catch (error) {
     console.log(`Error while creating roles ${error}`);
-    process.exit(1);
   }
 };
 
@@ -39,7 +38,6 @@ const addDoctor = async () => {
     }
   } catch (error) {
     console.log(`Error while creating doctor ${error}`);
-    process.exit(1);
   }
 };
 
