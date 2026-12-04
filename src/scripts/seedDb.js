@@ -6,23 +6,18 @@ const roles = [{ name: "doctor" }, { name: "user" }];
 
 const addRoles = async () => {
   try {
-    await db.connect();
-
     await db.orm.public.Role.createAll(roles, {
       onConflict: "skip",
       conflictOn: ["name"],
     });
   } catch (error) {
     console.log(`Error while creating roles ${error}`);
-  } finally {
-    await db.close();
+    process.exit(1);
   }
 };
 
 const addDoctor = async () => {
   try {
-    await db.connect();
-
     const roleId = await db.orm.public.Role.select("id")
       .where({ name: "doctor" })
       .first();
@@ -44,10 +39,19 @@ const addDoctor = async () => {
     }
   } catch (error) {
     console.log(`Error while creating doctor ${error}`);
+    process.exit(1);
+  }
+};
+
+const seed = async () => {
+  try {
+    await db.connect();
+
+    await addRoles();
+    await addDoctor();
   } finally {
     await db.close();
   }
 };
 
-await addRoles();
-await addDoctor();
+await seed();
