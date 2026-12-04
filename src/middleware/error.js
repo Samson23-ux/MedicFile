@@ -10,5 +10,4 @@ export const errorHandler = (err, req, res, next) => {
         err.details ?? {},
       ),
     );
-  next();
 };
