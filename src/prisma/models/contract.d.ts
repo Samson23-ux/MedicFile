@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'4063593c4e5735181ab53e1a3ef87000e9ba34cb1997affee9a9842801e01584'>;
+  StorageHashBase<'8097f797138b0f1acab25f3dbd92bff3deded835c43a45ea35bc88cc2358882e'>;
 export type ExecutionHash =
   ExecutionHashBase<'f4056c6831ba702df7f53f1a29c2f623107e0188a0394b1cf02d3cb64397507a'>;
 export type ProfileHash =
@@ -338,8 +338,8 @@ export namespace Models {
     therapyDate: FieldOutputTypes['public']['Session']['therapyDate'];
     therapyType: FieldOutputTypes['public']['Session']['therapyType'];
     updatedAt: FieldOutputTypes['public']['Session']['updatedAt'];
-    doctor: public_User;
-    patient: public_Patient;
+    doctor: public_User | null;
+    patient: public_Patient | null;
     readonly [RelationKeys]?: 'doctor' | 'patient';
   };
   export type public_User = {
@@ -487,15 +487,8 @@ type ContractBase = Omit<
                 };
               };
               primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [];
-              indexes: readonly [
-                {
-                  readonly name: 'Role_name_idx_ce87e6ba';
-                  readonly prefix: 'Role_name_idx';
-                  readonly columns: readonly ['name'];
-                  readonly unique: false;
-                },
-              ];
+              uniques: readonly [{ readonly columns: readonly ['name'] }];
+              indexes: readonly [];
               foreignKeys: readonly [];
             };
             readonly Session: {
@@ -517,7 +510,7 @@ type ContractBase = Omit<
                 readonly doctorId: {
                   readonly dataType: 'pg/uuid';
                   readonly codecId: 'pg/uuid@1';
-                  readonly nullable: false;
+                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly durationMinutes: {
@@ -541,7 +534,7 @@ type ContractBase = Omit<
                 readonly patientId: {
                   readonly dataType: 'pg/uuid';
                   readonly codecId: 'pg/uuid@1';
-                  readonly nullable: false;
+                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly progress: {
@@ -839,7 +832,7 @@ type ContractBase = Omit<
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly doctorId: {
-                readonly nullable: false;
+                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
               };
               readonly durationMinutes: {
@@ -855,7 +848,7 @@ type ContractBase = Omit<
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly patientId: {
-                readonly nullable: false;
+                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
               };
               readonly progress: {
@@ -891,7 +884,7 @@ type ContractBase = Omit<
               readonly doctor: {
                 readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
                 readonly cardinality: 'N:1';
-                readonly nullable: false;
+                readonly nullable: true;
                 readonly on: {
                   readonly localFields: readonly ['doctorId'];
                   readonly targetFields: readonly ['id'];
@@ -903,7 +896,7 @@ type ContractBase = Omit<
                   readonly model: 'Patient';
                 };
                 readonly cardinality: 'N:1';
-                readonly nullable: false;
+                readonly nullable: true;
                 readonly on: {
                   readonly localFields: readonly ['patientId'];
                   readonly targetFields: readonly ['id'];

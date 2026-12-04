@@ -244,7 +244,7 @@
                 }
               },
               "doctorId": {
-                "nullable": false,
+                "nullable": true,
                 "type": {
                   "codecId": "pg/uuid@1",
                   "kind": "scalar"
@@ -272,7 +272,7 @@
                 }
               },
               "patientId": {
-                "nullable": false,
+                "nullable": true,
                 "type": {
                   "codecId": "pg/uuid@1",
                   "kind": "scalar"
@@ -323,7 +323,7 @@
             "relations": {
               "doctor": {
                 "cardinality": "N:1",
-                "nullable": false,
+                "nullable": true,
                 "on": {
                   "localFields": [
                     "doctorId"
@@ -339,7 +339,7 @@
               },
               "patient": {
                 "cardinality": "N:1",
-                "nullable": false,
+                "nullable": true,
                 "on": {
                   "localFields": [
                     "patientId"
@@ -583,6 +583,7 @@
                       "userId"
                     ]
                   },
+                  "onDelete": "setNull",
                   "source": {
                     "columns": [
                       "userId"
@@ -644,22 +645,19 @@
                 }
               },
               "foreignKeys": [],
-              "indexes": [
-                {
-                  "columns": [
-                    "name"
-                  ],
-                  "name": "Role_name_idx_ce87e6ba",
-                  "prefix": "Role_name_idx",
-                  "unique": false
-                }
-              ],
+              "indexes": [],
               "primaryKey": {
                 "columns": [
                   "id"
                 ]
               },
-              "uniques": []
+              "uniques": [
+                {
+                  "columns": [
+                    "name"
+                  ]
+                }
+              ]
             },
             "Session": {
               "columns": {
@@ -683,7 +681,7 @@
                 "doctorId": {
                   "codecId": "pg/uuid@1",
                   "dataType": "pg/uuid",
-                  "nullable": false
+                  "nullable": true
                 },
                 "durationMinutes": {
                   "codecId": "pg/int4@1",
@@ -703,7 +701,7 @@
                 "patientId": {
                   "codecId": "pg/uuid@1",
                   "dataType": "pg/uuid",
-                  "nullable": false
+                  "nullable": true
                 },
                 "progress": {
                   "codecId": "pg/text@1",
@@ -742,6 +740,7 @@
                   "index": {
                     "name": "Session_patientId_idx_e5f07e88"
                   },
+                  "onDelete": "setNull",
                   "source": {
                     "columns": [
                       "patientId"
@@ -761,6 +760,7 @@
                   "index": {
                     "name": "Session_doctorId_idx_04369053"
                   },
+                  "onDelete": "setNull",
                   "source": {
                     "columns": [
                       "doctorId"
@@ -842,6 +842,7 @@
                   "index": {
                     "name": "User_roleId_idx_ffccc9a4"
                   },
+                  "onDelete": "restrict",
                   "source": {
                     "columns": [
                       "roleId"
@@ -887,7 +888,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "4063593c4e5735181ab53e1a3ef87000e9ba34cb1997affee9a9842801e01584"
+    "storageHash": "8097f797138b0f1acab25f3dbd92bff3deded835c43a45ea35bc88cc2358882e"
   },
   "execution": {
     "executionHash": "f4056c6831ba702df7f53f1a29c2f623107e0188a0394b1cf02d3cb64397507a",
